@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { EVENT_DATA } from "@/data/event";
 import { OpeningCurtain } from "@/components/OpeningCurtain";
 import { AmbientAudioPlayer } from "@/components/AmbientAudioPlayer";
+import { AutoScrollController } from "@/components/AutoScrollController";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -95,6 +96,7 @@ export default function HomePage() {
             onOpenPoster={() => setPosterOpen(true)}
             onShareWhatsApp={handleShareWhatsApp}
           />
+          <AutoScrollController active={invitationOpened} />
           <AmbientAudioPlayer
             autoStartSignal={false}
             pauseSignal={audioPauseSignal}
