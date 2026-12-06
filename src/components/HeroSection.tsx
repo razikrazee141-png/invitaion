@@ -155,15 +155,15 @@ export function HeroSection({
             </div>
           </motion.div>
 
-          {/* Right 5 Cols: Autoplaying Guest Speech Video (Starts Immediately Upon Logo Click!) */}
+          {/* Right 5 Cols: Autoplaying Guest Speech Video (Full Frame As-Is, Zero Cropping) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="w-full max-w-[310px] overflow-hidden rounded-3xl border-2 border-[#B58A28]/45 bg-[#FBF4E0] p-2.5 shadow-[0_20px_55px_rgba(24,50,35,0.12)]">
-              <div className="flex items-center justify-between px-2 pb-2">
+            <div className="w-full max-w-[360px] rounded-2xl border-2 border-[#B58A28]/45 bg-[#FBF4E0] p-2.5 shadow-[0_20px_55px_rgba(24,50,35,0.12)]">
+              <div className="flex items-center justify-between px-1.5 pb-2">
                 <div className="leading-tight">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#CE1F26]">
                     {EVENT_DATA.resourcePerson.labelKn}
@@ -193,7 +193,7 @@ export function HeroSection({
                 </button>
               </div>
 
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-black">
+              <div className="w-full bg-black">
                 <video
                   ref={videoRef}
                   src={EVENT_DATA.assets.guestSpeechVideo}
@@ -201,7 +201,7 @@ export function HeroSection({
                   playsInline
                   preload="auto"
                   onPlay={onVideoPlay}
-                  className="h-full w-full object-cover"
+                  className="block w-full h-auto object-contain"
                 />
               </div>
             </div>
