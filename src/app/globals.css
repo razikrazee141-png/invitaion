@@ -24,7 +24,7 @@ body {
   font-family: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
   background-color: #FAFAF5;
   color: #183223;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-kannada {
