@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-kannada: "Noto Sans Kannada", sans-serif;
+  --font-arabic: "Amiri", serif;
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
+
+  --color-poster-bg: #FAFAF5;
+  --color-poster-cream: #FBF4E0;
+  --color-poster-green: #136B36;
+  --color-poster-red: #CE1F26;
+  --color-poster-gold: #B58A28;
+  --color-poster-ink: #183223;
+  --color-poster-muted: #5D6A62;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAFAF5;
+  color: #183223;
+}
+
+body {
+  font-family: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
+  background-color: #FAFAF5;
+  color: #183223;
+  overflow-x: hidden;
+}
+
+.font-kannada {
+  font-family: "Noto Sans Kannada", sans-serif;
+  line-height: 1.38;
+}
+
+.font-arabic {
+  font-family: "Amiri", serif;
+}
+
+/* Faint 8-Point Star Lattice Matching the Uploaded Posters */
+.poster-star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B58A28' stroke-width='0.9' stroke-opacity='0.09'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.arch-frame {
+  border-radius: 9999px 9999px 1.25rem 1.25rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF4E0;
+}
+::-webkit-scrollbar-thumb {
+  background: #B58A28;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #136B36;
+}
+
+@media print {
+  header,
+  button[aria-label*="audio"],
+  .no-print {
+    display: none !important;
+  }
+}
