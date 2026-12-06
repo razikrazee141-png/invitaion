@@ -157,6 +157,16 @@ export function ClosingSection({
             <span>Back to Top</span>
           </a>
         </div>
+
+        <div className="mt-8 border-t border-[#B58A28]/25 pt-5 text-center">
+          <p className="text-xs sm:text-sm font-medium text-[#5D6A62]">
+            Built by{" "}
+            <span className="font-bold text-[#136B36]">TechMithra</span>
+          </p>
+          <p className="mt-1 text-xs font-semibold text-[#183223]/85">
+            Muhammed Razik, Sadath Shimoga and Akbar Shimoga
+          </p>
+        </div>
       </div>
     </footer>
   );
