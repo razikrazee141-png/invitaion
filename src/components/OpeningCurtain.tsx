@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pointer } from "lucide-react";
 import { EVENT_DATA } from "@/data/event";
 
 interface OpeningCurtainProps {
@@ -91,32 +92,46 @@ export function OpeningCurtain({ isOpen, onOpen }: OpeningCurtainProps) {
               </div>
             </div>
 
-            {/* Clickable Logo Button (Replaces Open Invitation Button) */}
+            {/* Clickable Logo Button with Finger Pointer & "Click Here" Message */}
             <div className="mt-7 flex flex-col items-center">
               <motion.button
                 type="button"
                 onClick={handleLogoClick}
-                aria-label="Open Invitation"
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.94 }}
-                className="group relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-3xl border-2 border-[#136B36]/40 bg-[#FFFFFF] p-3 shadow-[0_14px_36px_rgba(19,107,54,0.18)] transition hover:border-[#CE1F26] hover:shadow-[0_16px_42px_rgba(206,31,38,0.22)] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#136B36]/30"
+                aria-label="Click Here to Open Invitation"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative flex flex-col items-center cursor-pointer focus:outline-none"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-2 rounded-[1.75rem] border border-[#B58A28]/45 animate-pulse"
-                />
-                <img
-                  src={EVENT_DATA.assets.logo}
-                  alt="Click Samastha Centenary Logo to Open Invitation"
-                  className="h-full w-full rounded-2xl object-contain transition-transform duration-300 group-hover:scale-105"
-                />
+                <div className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-3xl border-2 border-[#136B36]/45 bg-[#FFFFFF] p-3 shadow-[0_14px_36px_rgba(19,107,54,0.18)] transition group-hover:border-[#CE1F26] group-hover:shadow-[0_16px_42px_rgba(206,31,38,0.22)] group-focus-visible:ring-4 group-focus-visible:ring-[#136B36]/30">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-2 rounded-[1.75rem] border border-[#B58A28]/50 animate-pulse"
+                  />
+                  <img
+                    src={EVENT_DATA.assets.logo}
+                    alt="Click Samastha Centenary Logo to Open Invitation"
+                    className="h-full w-full rounded-2xl object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+
+                  {/* Animated Finger Pointer Icon */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ y: [0, -6, 0], x: [0, -3, 0], scale: [1, 0.92, 1] }}
+                    transition={{ duration: 1.35, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -bottom-3 -right-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#FFFFFF] bg-[#CE1F26] text-white shadow-[0_6px_18px_rgba(206,31,38,0.38)]"
+                  >
+                    <Pointer className="h-5 w-5 -rotate-12" />
+                  </motion.span>
+                </div>
+
+                {/* "Click Here" Badge attached to Logo */}
+                <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#B58A28]/45 bg-[#136B36] px-5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-sm transition group-hover:bg-[#CE1F26]">
+                  <span>Click Here</span>
+                </span>
               </motion.button>
 
-              <p className="mt-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#136B36]">
-                Tap Logo to Enter
-              </p>
-              <p className="mt-0.5 font-kannada text-xs font-semibold text-[#5D6A62]">
-                ಆಮಂತ್ರಣ ತೆರೆಯಲು ಲೋಗೋ ಒತ್ತಿ
+              <p className="mt-2 font-kannada text-xs font-semibold text-[#5D6A62]">
+                ಆಮಂತ್ರಣ ತೆರೆಯಲು ಲೋಗೋ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ
               </p>
             </div>
           </motion.div>
