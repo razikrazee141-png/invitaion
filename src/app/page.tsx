@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import { EVENT_DATA } from "@/data/event";
 import { OpeningCurtain } from "@/components/OpeningCurtain";
-import { AmbientAudioPlayer } from "@/components/AmbientAudioPlayer";
 import { AutoScrollController } from "@/components/AutoScrollController";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
@@ -18,8 +17,8 @@ import { PosterModal } from "@/components/PosterModal";
 
 export default function HomePage() {
   const [invitationOpened, setInvitationOpened] = useState(false);
-  const [audioPauseSignal, setAudioPauseSignal] = useState(0);
   const [posterOpen, setPosterOpen] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoMuted, setVideoMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -52,7 +51,6 @@ export default function HomePage() {
   const handleOpenInvitation = () => {
     setInvitationOpened(true);
 
-    // Start speech video immediately from the logo click gesture
     const vid = videoRef.current;
     if (vid) {
       vid.currentTime = 0;
@@ -60,13 +58,33 @@ export default function HomePage() {
       setVideoMuted(false);
       const playPromise = vid.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Fallback to muted autoplay if browser blocks sound on first transition
-          vid.muted = true;
-          setVideoMuted(true);
-          vid.play().catch(() => {});
-        });
+        playPromise
+          .then(() => {
+            setVideoPlaying(true);
+          })
+          .catch(() => {
+            vid.muted = true;
+            setVideoMuted(true);
+            vid
+              .play()
+              .then(() => setVideoPlaying(true))
+              .catch(() => {});
+          });
       }
+    }
+  };
+
+  const handleToggleVideoPlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid
+        .play()
+        .then(() => setVideoPlaying(true))
+        .catch(() => {});
+    } else {
+      vid.pause();
+      setVideoPlaying(false);
     }
   };
 
@@ -76,9 +94,6 @@ export default function HomePage() {
     const nextMuted = !vid.muted;
     vid.muted = nextMuted;
     setVideoMuted(nextMuted);
-    if (!nextMuted) {
-      setAudioPauseSignal((n) => n + 1);
-    }
   };
 
   const handleShareWhatsApp = () => {
@@ -97,10 +112,6 @@ export default function HomePage() {
             onShareWhatsApp={handleShareWhatsApp}
           />
           <AutoScrollController active={invitationOpened} />
-          <AmbientAudioPlayer
-            autoStartSignal={false}
-            pauseSignal={audioPauseSignal}
-          />
         </>
       )}
 
@@ -108,9 +119,11 @@ export default function HomePage() {
         <HeroSection
           onOpenPoster={() => setPosterOpen(true)}
           videoRef={videoRef}
+          videoPlaying={videoPlaying}
           videoMuted={videoMuted}
+          onToggleVideoPlay={handleToggleVideoPlay}
           onToggleVideoMute={handleToggleVideoMute}
-          onVideoPlay={() => setAudioPauseSignal((n) => n + 1)}
+          onVideoPlayStateChange={setVideoPlaying}
         />
         <AboutSection onOpenPoster={() => setPosterOpen(true)} />
         <CountdownSection />

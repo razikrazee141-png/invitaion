@@ -2,23 +2,27 @@
 
 import type { RefObject } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, FileImage, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, FileImage, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { EVENT_DATA } from "@/data/event";
 
 interface HeroSectionProps {
   onOpenPoster: () => void;
   videoRef: RefObject<HTMLVideoElement | null>;
+  videoPlaying: boolean;
   videoMuted: boolean;
+  onToggleVideoPlay: () => void;
   onToggleVideoMute: () => void;
-  onVideoPlay: () => void;
+  onVideoPlayStateChange: (playing: boolean) => void;
 }
 
 export function HeroSection({
   onOpenPoster,
   videoRef,
+  videoPlaying,
   videoMuted,
+  onToggleVideoPlay,
   onToggleVideoMute,
-  onVideoPlay,
+  onVideoPlayStateChange,
 }: HeroSectionProps) {
   return (
     <section
@@ -173,24 +177,45 @@ export function HeroSection({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={onToggleVideoMute}
-                  aria-label={videoMuted ? "Unmute speech video" : "Mute speech video"}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#136B36] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#0f552b] cursor-pointer"
-                >
-                  {videoMuted ? (
-                    <>
-                      <VolumeX className="h-3.5 w-3.5" />
-                      <span>Unmute</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 className="h-3.5 w-3.5" />
-                      <span>Audio On</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={onToggleVideoPlay}
+                    aria-label={videoPlaying ? "Pause speech video" : "Play speech video"}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#CE1F26] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#b0181f] cursor-pointer"
+                  >
+                    {videoPlaying ? (
+                      <>
+                        <Pause className="h-3.5 w-3.5" />
+                        <span>Pause</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3.5 w-3.5" />
+                        <span>Play</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onToggleVideoMute}
+                    aria-label={videoMuted ? "Unmute speech video" : "Mute speech video"}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#136B36] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#0f552b] cursor-pointer"
+                  >
+                    {videoMuted ? (
+                      <>
+                        <VolumeX className="h-3.5 w-3.5" />
+                        <span>Unmute</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-3.5 w-3.5" />
+                        <span>Audio On</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="w-full bg-black">
@@ -200,7 +225,9 @@ export function HeroSection({
                   controls
                   playsInline
                   preload="auto"
-                  onPlay={onVideoPlay}
+                  onPlay={() => onVideoPlayStateChange(true)}
+                  onPause={() => onVideoPlayStateChange(false)}
+                  onEnded={() => onVideoPlayStateChange(false)}
                   className="block w-full h-auto object-contain"
                 />
               </div>
