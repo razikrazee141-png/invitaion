@@ -5,10 +5,10 @@ export const EVENT_DATA = {
   titleLines: {
     line1: "ಸಮಸ್ತ ಸೆಂಟಿನರಿ",
     line2: "ಜಿಲ್ಲಾ ಮಟ್ಟದ",
-    line3: "ಮೋಹಲ್ಲಾ ಪ್ರತಿನಿಧಿ & ಉಲಮಾ",
+    line3: "ಮೊಹಲ್ಲಾ ಪ್ರತಿನಿಧಿ & ಉಲಮಾ",
     line4: "ಸಮಾವೇಶ",
   },
-  fullTitleKn: "ಸಮಸ್ತ ಸೆಂಟಿನರಿ ಜಿಲ್ಲಾ ಮಟ್ಟದ ಮೋಹಲ್ಲಾ ಪ್ರತಿನಿಧಿ & ಉಲಮಾ ಸಮಾವೇಶ",
+  fullTitleKn: "ಸಮಸ್ತ ಸೆಂಟಿನರಿ ಜಿಲ್ಲಾ ಮಟ್ಟದ ಮೊಹಲ್ಲಾ ಪ್ರತಿನಿಧಿ & ಉಲಮಾ ಸಮಾವೇಶ",
   subtitleEn:
     "Samastha Centenary District-Level Mohalla Representatives & Ulama Conference",
   resourcePersons: [
