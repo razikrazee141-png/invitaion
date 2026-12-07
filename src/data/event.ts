@@ -80,6 +80,7 @@ export const EVENT_DATA = {
     resourcePersonPortrait: "/images/rashid-bukhari-hq.png",
     flag: "/images/samastha-flag.png",
     architecture: "/images/mosque-architecture.png",
+    techmithraLogo: "/images/techmithra-logo.png",
     posters: [
       { id: "p1", label: "Poster 1", src: "/images/poster-1.jpg" },
       { id: "p2", label: "Poster 2", src: "/images/poster-2.jpg" },
